@@ -34,6 +34,22 @@ faqItems.forEach(item => {
 const telefoneWhatsApp = '5511986991107';
 let indiceAtualCarrossel = 0;
 
+function limparCampo(valor) {
+    return String(valor ?? '').replace(/\r\n/g, '\n').trim();
+}
+
+function montarUrlWhatsApp(dados, telefone = telefoneWhatsApp) {
+    const linhas = [
+        `Olá, meu nome é ${limparCampo(dados.nome)}.`,
+        `Telefone: ${limparCampo(dados.telefone)}.`,
+        `Região do atendimento: ${limparCampo(dados.regiao)}.`,
+        `Serviço desejado: ${limparCampo(dados.servico)}.`,
+        `Detalhes: ${limparCampo(dados.mensagem)}`
+    ];
+
+    return `https://wa.me/${telefone}?text=${encodeURIComponent(linhas.join('\n'))}`;
+}
+
 if (botaoMenuMobile && menuNavegacao) {
     botaoMenuMobile.addEventListener('click', () => {
         const menuAberto = menuNavegacao.classList.toggle('aberto');
@@ -127,19 +143,13 @@ if (formularioAgendamento) {
         }
 
         const dadosFormulario = new FormData(formularioAgendamento);
-        const nome = dadosFormulario.get('nome');
-        const telefone = dadosFormulario.get('telefone');
-        const regiao = dadosFormulario.get('regiao');
-        const servico = dadosFormulario.get('servico');
-        const mensagem = dadosFormulario.get('mensagem');
-
-        const textoWhatsApp = `Olá, meu nome é ${nome}.%0A` +
-            `Telefone: ${telefone}.%0A` +
-            `Região do atendimento: ${regiao}.%0A` +
-            `Serviço desejado: ${servico}.%0A` +
-            `Detalhes: ${mensagem}`;
-
-        const urlWhatsApp = `https://wa.me/${telefoneWhatsApp}?text=${textoWhatsApp}`;
+        const urlWhatsApp = montarUrlWhatsApp({
+            nome: dadosFormulario.get('nome'),
+            telefone: dadosFormulario.get('telefone'),
+            regiao: dadosFormulario.get('regiao'),
+            servico: dadosFormulario.get('servico'),
+            mensagem: dadosFormulario.get('mensagem')
+        });
 
         mensagemFormulario.textContent = 'Abrindo o WhatsApp com a mensagem preenchida...';
         window.open(urlWhatsApp, '_blank');
