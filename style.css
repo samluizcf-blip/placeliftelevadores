@@ -1512,3 +1512,60 @@ section {
     color: var(--cor-texto-suave);
     line-height: 1.6;
 }
+
+/* SEÇÃO NOSSA SEDE */
+.secao-sede__grade {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+}
+
+.secao-sede__foto {
+    margin: 0;
+    border-radius: var(--raio-grande);
+    overflow: hidden;
+    background: var(--cor-superficie-forte);
+    border: 1px solid var(--cor-borda);
+    box-shadow: var(--sombra-forte);
+}
+
+.secao-sede__foto img {
+    width: 100%;
+    height: auto;
+}
+
+.secao-sede__texto p {
+    color: var(--cor-texto-suave);
+    line-height: 1.7;
+}
+
+.secao-sede__endereco {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    font-style: normal;
+    line-height: 1.5;
+    background: var(--cor-superficie-forte);
+    border-left: 4px solid var(--cor-secundaria);
+    border-radius: var(--raio-pequeno);
+    box-shadow: var(--sombra-suave);
+}
+
+.secao-sede__endereco strong {
+    color: var(--cor-primaria);
+}
+
+.secao-sede__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+@media (min-width: 900px) {
+    .secao-sede__grade {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 3.5rem;
+    }
+}
